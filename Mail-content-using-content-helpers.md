@@ -149,3 +149,33 @@ Mail.using(configuration)
 # Data tables
 
 # Content converters
+
+All the content we are formatting and putting together in an email is basically text. But most data won't be directly text so we need to format it. Numbers, dates, currency amounts...
+
+You certainly can format it when appending it into the message but you can also use the content converter facility.
+
+*Content converters* allows you to register any number of content converters associated with a Java class. That converter will be used when calling the generic method `Builder#text(T value)`.
+
+Sample usage:
+
+```java
+Date date = new GregorianCalendar(1985, 9, 26, 1, 22).getTime();
+
+Configuration cfg = new Configuration();
+ContentConverter<Date> converter = new ContentConverter<Date>() {
+    SimpleDateFormat df = new SimpleDateFormat("dd/MM/yyyy");
+
+    @Override
+    public String toString(Date value) {
+        return df.format(value);
+    }
+};
+
+cfg.registerConverter(converter, Date.class);
+
+Body body = Body.builder(cfg)
+    .text(date)
+    .build();
+
+assertEquals("26/10/1985" +  emptyText, body.text());
+```
