@@ -125,7 +125,7 @@ Body.builder()
 
 # Tables
 
-There is a basic HTML table support that was present since version 1.0.0 but is very raw so you have to explicit most of  those HTML directives for a table. You are responsible for the order of the directives: `table`, `tr` and `td`.
+There is some basic support for tabular data. The basic expected tags for `table`, `tr`, and `td` are there along with some shortcuts. There are shortcuts for rows of size up to 4 columns.
 
 A simple example:
 
@@ -146,7 +146,31 @@ Mail.using(configuration)
     .send();
 ```
 
-# Data tables
+There is also the method `rowh(String label, T data)` which I've found particularly useful when building basic HTML messages to output tabular data. For example, you have a customer, Michael, and inside an HTML email you want to show data about him.
+
+You expect to create something like this:
+
+| Label | Data |
+| --- | --- |
+| ID | 2356 |
+| Name | Michael |
+| Address | 9303 Lyon Drive, Lyon Estates |
+
+So you can build it in a compact way like this:
+
+```java
+Mail.using(configuration)
+    .body()
+    .table()
+    .rowh("ID", 2356)
+    .rowh("Name", "Michael")
+    .rowh("Address", "9303 Lyon Drive, Lyon Estates")
+    .end()
+    .mail()
+    .to("marty@mcfly.com")
+    .subject("Come see my home!")
+    .build();
+```
 
 # Content converters
 
@@ -179,3 +203,7 @@ Body body = Body.builder(cfg)
 
 assertEquals("26/10/1985" +  emptyText, body.text());
 ```
+
+As you can see the converters are registered to the `Configuration`. Internally, they are matched in declaration order checking for assignability (inheritance). So you can have a a `Date` converter which will be applied to a `Timestamp` object. You will want to register the more specific converters first.
+
+The **default converter** is always the last one and accepts any `Object`. It just calls `Object#toString()`.
