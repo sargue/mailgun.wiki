@@ -1,9 +1,3 @@
-# Caution
-
-This documentation is about a work in progress feature not currently published. If you are using the published version 1.0.0 please don't use this documentation and refer to the [README](https://github.com/sargue/mailgun/blob/master/README.md)
-
----
-
 # Motivation
 
 The basic usage of this library allows you to send messages throwing simple strings as the text and/or html content at the respective methods. Sometimes, though, you may want to use some basic formatting that HTML provides but don't care about a full fledged complex HTML email template. Examples: add some bold text, create a link, format a basic table.
