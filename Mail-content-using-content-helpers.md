@@ -68,7 +68,7 @@ Body body = Body.builder()
                 .build();
 ```
 
-A `Body` is really just a tuple with two strings: the test version and the HTML version. When you are building your mail using `MailBuilder` you have the `MailBuilder#content()` method which accepts a `Body`. Completing the example:
+A `Body` is really just a tuple with two strings: the text version and the HTML version. When you are building your mail using `MailBuilder` you have the `MailBuilder#content()` method which accepts a `Body`. Completing the example:
 
 ```java
 Mail.using(configuration)
