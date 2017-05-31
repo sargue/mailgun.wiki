@@ -165,6 +165,28 @@ Mail.using(configuration)
     .subject("Come see my home!")
     .build();
 ```
+# Low level HTML
+
+If you really need specific HTML written to the output you can use the `tag` methods. Just remember to ***always close every `tag` invokation with a `end` invokation***.
+
+An example to write some colored text using the `style` attribute.
+
+```java
+Body.builder()
+    .p()
+        .text("Hello world ")
+        .tag("span", "style='color:red'")
+            .text("in color")
+        .end()
+    .end()
+    .build();
+```
+
+This will render this HTML.
+
+```html
+<p>Hello world <span style='color:red'>in color</span></p>
+```
 
 # Content converters
 
